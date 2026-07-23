@@ -1,0 +1,151 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  --primary-color: #605dc8;
+  --secondary-color: #8b89e6;
+  --accent-color: #e8e7fa;
+  --shadow-color: #e8e8e8;
+}
+
+button.primary {
+  padding: 10px;
+  border: solid 1px var(--primary-color);
+  background: var(--primary-color);
+  color: white;
+  border-radius: 8px;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+
+.mat-mdc-snack-bar-container.error-snackbar .mat-mdc-snackbar-surface {
+  background-color: var(--mat-sys-error);
+  color: var(--mat-sys-on-error);
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  padding: 10px 5px;
+}
+
+.mat-mdc-snack-bar-container.error-snackbar .mat-mdc-snack-bar-actions button,
+.mat-mdc-snack-bar-container.error-snackbar .mat-mdc-button.mat-mdc-snack-bar-action:not(:disabled).mat-unthemed {
+  color: var(--mat-sys-on-error);
+  text-transform: uppercase;
+}
+
+.mat-mdc-snack-bar-container.error-snackbar mat-icon {
+  color: var(--mat-sys-on-error);
+}
+
+.mat-mdc-snack-bar-container.error-snackbar .mat-mdc-snack-bar-actions {
+  justify-content: flex-end;
+}
+
+.mat-mdc-snack-bar-container.error-snackbar .snack-label{
+  vertical-align: middle;
+    display: flex;
+    flex-wrap: nowrap;
+    align-content: center;
+    align-items: stretch;
+    padding: 7px 15px;
+}
+
+
+/* success */
+.mat-mdc-snack-bar-container.success-snackbar .mat-mdc-snackbar-surface {
+  background-color: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  padding: 10px 5px;
+}
+
+.mat-mdc-snack-bar-container.success-snackbar .mat-mdc-snack-bar-actions button,
+.mat-mdc-snack-bar-container.success-snackbar .mat-mdc-button.mat-mdc-snack-bar-action:not(:disabled).mat-unthemed {
+  color: var(--mat-sys-on-primary);
+  text-transform: uppercase;
+}
+
+.mat-mdc-snack-bar-container.success-snackbar mat-icon {
+  color: var(--mat-sys-on-primary);
+}
+
+.mat-mdc-snack-bar-container.success-snackbar .mat-mdc-snack-bar-actions {
+  justify-content: flex-end;
+}
+
+.mat-mdc-snack-bar-container.success-snackbar .snack-label{
+  vertical-align: middle;
+    display: flex;
+    flex-wrap: nowrap;
+    align-content: center;
+    align-items: stretch;
+    padding: 7px 15px;
+}
+
+
+/* login */
+app-login {
+      width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+}
+
+mat-card {
+  padding: 25px;
+  flex-direction: column;
+  align-items: center;
+}
+
+app-login mat-form-field {
+  max-width: 250px;
+}
+
+app-login mat-card-content form {
+  display: flex;
+  flex-wrap: nowrap;
+  flex-direction: column;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+}
+
+app-login mat-card-title {
+  padding: 20px 0px;
+}
+
+app-login, mat-sidenav {
+  background-color: light-dark(#380038, #380038);
+}
+/*     */
+.sidenav-container {
+  height: 100vh;
+}
+
+.sidenav {
+  width: 220px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.content {
+  padding: 16px;
+}
+
+.active-link {
+  font-weight: bold;
+  color: #1976d2;
+}
+
+.mat-mdc-dialog-container-with-actions .mat-mdc-dialog-content .mat-mdc-form-field {
+  padding: 10px 5px;
+  width: 45%;
+}

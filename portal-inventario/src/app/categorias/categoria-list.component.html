@@ -1,0 +1,72 @@
+<header class="header-categoria">
+  <span class="title-categoria">Lista De Categorias</span>
+  <button mat-raised-button color="accent" (click)="openForm()" style="float: right;">
+    <mat-icon>add</mat-icon>
+    Nueva Categoría
+  </button>
+</header>
+<div class="mat-elevation-z8">
+  <table mat-table [dataSource]="dataSource">
+
+    <!-- Position Column -->
+    <ng-container matColumnDef="idCategoria">
+      <th mat-header-cell *matHeaderCellDef> # </th>
+      <td mat-cell *matCellDef="let element; let i = index"> {{pageIndex * pageSize + i + 1}} </td>
+    </ng-container>
+
+    <!-- Name Column -->
+    <ng-container matColumnDef="nombreCategoria">
+      <th mat-header-cell *matHeaderCellDef> Categoría </th>
+      <td mat-cell *matCellDef="let element"> {{element.nombreCategoria}} </td>
+    </ng-container>
+
+    <!-- Weight Column -->
+    <ng-container matColumnDef="codigoPrefijo">
+      <th mat-header-cell *matHeaderCellDef> Prefijo </th>
+      <td mat-cell *matCellDef="let element"> {{element.codigoPrefijo}} </td>
+    </ng-container>
+
+
+    <ng-container matColumnDef="acciones">
+      <th mat-header-cell *matHeaderCellDef> Acciones </th>
+      <td mat-cell *matCellDef="let element"> 
+        <button mat-icon-button class="btn-edit" aria-label="Editar categoría" (click)="openForm(element)">
+          <mat-icon>edit_square</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" class="btn-delete" (click)="openDelete(element)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <div class="pagination-info">
+
+    Registros por página
+    <mat-form-field class="pagination-controls">
+      <mat-select [formControl]="pageSizeControl" (selectionChange)="onPageSizeChange($event)">
+        @for (page of pageSizeOptions; track page) {
+          <mat-option [value]="page">{{page}}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    {{pageIndex * pageSize + 1}} - {{ Math.min((pageIndex + 1) * pageSize, totalRecords) }} de {{ totalRecords }} registros. |
+
+<!--   [Registros por página: {{ pageSize }} /
+    Registros: {{ totalRecords }}]
+  -->
+    Página actual
+    <mat-form-field class="pagination-controls">
+      <mat-select [(value)]="pageIndex" [formControl]="pageIndexControl" (selectionChange)="onPageIndexChange($event)">
+        @for (page of pageLengthOptions; track page) {
+          <mat-option [value]="page">{{page + 1}}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    de {{ totalPages }}
+
+  </div>
+</div>

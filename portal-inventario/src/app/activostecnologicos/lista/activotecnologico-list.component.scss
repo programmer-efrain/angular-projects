@@ -1,0 +1,77 @@
+@use '@angular/material' as mat;
+@import url('https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined');
+
+.demo-table {
+  width: 100%;
+}
+
+.mat-mdc-row .mat-mdc-cell {
+  border-bottom: 1px solid transparent;
+  border-top: 1px solid transparent;
+  /* cursor: pointer; */
+}
+
+.mat-mdc-row:hover .mat-mdc-cell {
+  border-color: currentColor;
+}
+
+.demo-row-is-clicked {
+  font-weight: bold;
+}
+.pagination-info {
+  float:inline-end;
+  margin-right: 10px;
+}
+
+.pagination-controls {
+   width: 84px;
+   height: 70px;
+}
+
+.title-categoria {
+    font-weight: bold;
+    font-size: large;
+    padding-left: 15px;
+}
+.header-categoria {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+}
+
+.btn-delete {
+  color: var(--mat-sys-error);
+}
+
+.btn-delete:hover {
+  background-color: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+
+.btn-edit {
+  color: var(--mat-sys-primary);
+}
+
+.btn-edit:hover {
+  background-color: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+}
+
+.estado-disponible {
+  background-color: #00a907;
+}
+
+.estado-asignado {
+  background-color: #0058a9;
+  color: #fff;
+}
+
+.estado-en-mantenimiento {
+  background-color: #eedf18;
+}
+
+.estado-baja {
+  background-color: #a90000;
+  color: #fff;
+}

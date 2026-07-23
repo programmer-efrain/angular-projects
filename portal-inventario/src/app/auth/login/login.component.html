@@ -1,0 +1,18 @@
+<mat-card>
+  <mat-card-title>Iniciar sesión</mat-card-title>
+  <mat-card-content>
+    <form (ngSubmit)="onLogin()">
+      <mat-form-field appearance="fill">
+        <mat-label>Usuario</mat-label>
+        <input matInput [(ngModel)]="usuario" name="usuario" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Contraseña</mat-label>
+        <input matInput [(ngModel)]="password" name="password" type="password" required>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary">Iniciar sesión</button>
+    </form>
+  </mat-card-content>
+</mat-card>

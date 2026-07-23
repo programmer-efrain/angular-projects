@@ -1,0 +1,50 @@
+<!-- Si NO está autenticado, mostrar solo el login -->
+<div *ngIf="!auth.isAuthenticated">
+  <app-login></app-login>
+</div>
+
+<!-- Si está autenticado, mostrar layout completo -->
+<div *ngIf="auth.isAuthenticated">
+  <!-- Menú lateral -->
+  <header-toolbar-component></header-toolbar-component>
+
+  <mat-drawer-container class="example-container">
+  <mat-drawer #drawer mode="side" opened>
+    <a mat-button routerLink="/inventarios" routerLinkActive="active-link">
+      <mat-icon>inventory_2</mat-icon>
+      Activos Tecnológicos
+    </a>
+    <a matButton routerLink="/categorias" routerLinkActive="active-link">
+      <mat-icon>category</mat-icon>
+      Categorías
+    </a>
+  </mat-drawer>
+  <mat-drawer-content>
+    <router-outlet></router-outlet>
+  </mat-drawer-content>
+</mat-drawer-container>
+
+<!--
+  <mat-sidenav-container class="sidenav-container">
+
+     <mat-sidenav mode="side" opened class="sidenav">
+      <mat-nav-list>
+        <a mat-list-item routerLink="/inventarios" routerLinkActive="active-link">Lista de Inventarios</a>
+        <a mat-list-item routerLink="/categorias" routerLinkActive="active-link">Lista de Categorías</a>
+      </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+      <mat-toolbar color="primary">
+        <span>Control de Inventario</span>
+        <span class="spacer"></span>
+        <button mat-button (click)="logout()">Cerrar sesión</button>
+      </mat-toolbar>
+
+      <div class="content">
+        <router-outlet></router-outlet>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+-->
+</div>

@@ -1,0 +1,6 @@
+@use '@angular/material' as mat;
+
+.error-snackbar, mat-snack-bar-container, mat-mdc-snackbar-surface, mat-mdc-snack-bar-handset {
+  background-color: var(--mat-sys-error);
+  color: var(--mat-sys-on-error);
+}

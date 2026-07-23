@@ -1,0 +1,18 @@
+@use '@angular/material' as mat;
+
+:root {
+  @include mat.toolbar-overrides((
+    container-background-color: orange,
+    container-text-color: red,
+  ));
+
+  header-toolbar-component mat-toolbar {
+    background: container-background-color;
+    background-color: container-background-color;
+    color: container-text-color;
+  }
+}
+
+.break-spacer {
+  flex: 1 1 auto;
+}

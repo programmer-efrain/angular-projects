@@ -1,0 +1,115 @@
+<header class="header-activotecnologico">
+  <span class="title-activotecnologico">Lista De Activos Tecnológicos</span>
+  <button mat-raised-button color="accent" (click)="openForm()" style="float: right;">
+    <mat-icon>add</mat-icon>
+    Nuevo Activo Tecnológico
+  </button>
+  <button mat-raised-button color="accent" style="float: right;" [showProgress]="showProgress()" (click)="downloadReport()">
+    <mat-icon>download</mat-icon>
+    Descargar Reporte
+    <mat-progress-spinner
+        progressIndicator
+        mode="indeterminate"
+        diameter="20"
+        aria-label="Loading"
+        tabindex=""
+    />
+  </button>
+</header>
+<div class="mat-elevation-z8">
+  <table mat-table [dataSource]="dataSource">
+
+    <!-- Position Column -->
+    <ng-container matColumnDef="idActivoTecnico">
+      <th mat-header-cell *matHeaderCellDef> # </th>
+      <td mat-cell *matCellDef="let element; let i = index"> {{pageIndex * pageSize + i + 1}} </td>
+    </ng-container>
+
+    <!-- Name Column -->
+    <ng-container matColumnDef="folioInventario">
+      <th mat-header-cell *matHeaderCellDef> Folio </th>
+      <td mat-cell *matCellDef="let element"> {{element.folioInventario}} </td>
+    </ng-container>
+
+    <!-- Weight Column -->
+    <ng-container matColumnDef="numeroSerie">
+      <th mat-header-cell *matHeaderCellDef> Serie </th>
+      <td mat-cell *matCellDef="let element"> {{element.numeroSerie}} </td>
+    </ng-container>
+
+    <!-- Weight Column -->
+    <ng-container matColumnDef="marcaModelo">
+      <th mat-header-cell *matHeaderCellDef> Modelo </th>
+      <td mat-cell *matCellDef="let element"> {{element.marcaModelo}} </td>
+    </ng-container>
+
+    <!-- Weight Column -->
+    <ng-container matColumnDef="estado">
+      <th mat-header-cell *matHeaderCellDef> Estado </th>
+      <td mat-cell *matCellDef="let element" [ngClass]="getClassEstado(element.estado)"> {{element.estado}} </td>
+    </ng-container>
+
+    <!-- Weight Column -->
+    <ng-container matColumnDef="costoAdquisicion">
+      <th mat-header-cell *matHeaderCellDef> Costo Adquisición </th>
+      <td mat-cell *matCellDef="let element"> {{element.costoAdquisicion}} </td>
+    </ng-container>
+
+    <!-- Weight Column -->
+    <ng-container matColumnDef="fechaIngreso">
+      <th mat-header-cell *matHeaderCellDef> Fecha Ingreso </th>
+      <td mat-cell *matCellDef="let element"> {{element.fechaIngreso}} </td>
+    </ng-container>
+
+    <!-- Weight Column -->
+    <ng-container matColumnDef="nombreCategoria">
+      <th mat-header-cell *matHeaderCellDef> Categoría </th>
+      <td mat-cell *matCellDef="let element"> {{element.categoria.nombreCategoria}} </td>
+    </ng-container>
+
+    <!-- Weight Column -->
+    <ng-container matColumnDef="codigoPrefijo">
+      <th mat-header-cell *matHeaderCellDef> Prefijo </th>
+      <td mat-cell *matCellDef="let element"> {{element.categoria.codigoPrefijo}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="acciones">
+      <th mat-header-cell *matHeaderCellDef> Acciones </th>
+      <td mat-cell *matCellDef="let element"> 
+        <button mat-icon-button class="btn-edit" aria-label="Editar Activo Tecnológico" (click)="openForm(element)">
+          <mat-icon>edit_square</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" class="btn-delete" (click)="openDelete(element)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <div class="pagination-info">
+
+    Registros por página
+    <mat-form-field class="pagination-controls">
+      <mat-select [formControl]="pageSizeControl" (selectionChange)="onPageSizeChange($event)">
+        @for (page of pageSizeOptions; track page) {
+          <mat-option [value]="page">{{page}}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    {{pageIndex * pageSize + 1}} - {{ Math.min((pageIndex + 1) * pageSize, totalRecords) }} de {{ totalRecords }} registros. |
+
+    Página actual
+    <mat-form-field class="pagination-controls">
+      <mat-select [(value)]="pageIndex" [formControl]="pageIndexControl" (selectionChange)="onPageIndexChange($event)">
+        @for (page of pageLengthOptions; track page) {
+          <mat-option [value]="page">{{page + 1}}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    de {{ totalPages }}
+
+  </div>
+</div>

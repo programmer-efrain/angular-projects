@@ -1,0 +1,111 @@
+<h2 mat-dialog-title>{{ data.idActivoTecnico ? 'Editar Activo Tecnológico' : 'Nuevo Activo Tecnológico' }}</h2>
+<mat-dialog-content>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Número De Folio</mat-label>
+    <input 
+      matInput 
+      [formControl]="folioFormControl"
+      (blur)="updateFolioErrorMessage()"
+      required
+    />
+    @if (folioFormControl.invalid) {
+      <mat-error>{{folioErrorMessage()}}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Número De Serie</mat-label>
+    <input 
+      matInput 
+      [formControl]="serieFormControl"
+      (blur)="updateSerieErrorMessage()"
+      required
+    />
+    @if (serieFormControl.invalid) {
+      <mat-error>{{serieErrorMessage()}}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Marca/Modelo</mat-label>
+    <input 
+      matInput 
+      [formControl]="modeloFormControl"
+      (blur)="updateModeloErrorMessage()"
+      required
+    />
+    @if (modeloFormControl.invalid) {
+      <mat-error>{{modeloErrorMessage()}}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Estado</mat-label>
+    <mat-select [formControl]="estadoFormControl" (blur)="updateEstadoErrorMessage()" matNativeControl required>
+      <mat-option value="Disponible">Disponible</mat-option>
+      <mat-option value="Asignado">Asignado</mat-option>
+      <mat-option value="En Mantenimiento">En Mantenimiento</mat-option>
+      <mat-option value="Baja">Baja</mat-option>
+    </mat-select>
+    @if (estadoFormControl.invalid) {
+      <mat-error>{{estadoErrorMessage()}}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Costo Adquisición</mat-label>
+    <input 
+      matInput 
+      type="number" 
+      [formControl]="costoFormControl"
+      (blur)="updateCostoErrorMessage()"
+      placeholder="0" required/>
+    <span matTextPrefix>$&nbsp;</span>
+    @if (costoFormControl.invalid) {
+      <mat-error>{{estadoErrorMessage()}}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Fecha Ingreso</mat-label>
+    <input 
+      matInput 
+      [matDatepicker]="picker"
+      [formControl]="fechaFormControl"
+      (blur)="updateFechaErrorMessage()"
+      required>
+    <mat-hint>MM/DD/YYYY</mat-hint>
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+    @if (fechaFormControl.invalid) {
+      <mat-error>{{fechaErrorMessage()}}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Categoría</mat-label>
+    <mat-select 
+      [formControl]="categoriaFormControl" 
+      [compareWith]="compararCategorias"
+      (blur)="updateCategoriaErrorMessage()">
+      @for (categoria of categoriasData; track categoria) {
+        <mat-option [value]="categoria">{{categoria.nombreCategoria}}</mat-option>
+      }
+    </mat-select>
+    @if (categoriaFormControl.invalid) {
+      <mat-error>{{categoriaErrorMessage()}}</mat-error>
+    }
+  </mat-form-field>
+
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button matButton (click)="onCancel()">
+    <mat-icon>cancel</mat-icon>
+    Cancelar
+  </button>
+  <button matButton (click)="onSave()" cdkFocusInitial>
+    <mat-icon>save</mat-icon>
+    Guardar
+  </button>
+</mat-dialog-actions>
